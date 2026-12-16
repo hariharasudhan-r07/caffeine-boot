@@ -45,7 +45,7 @@ export function ThemeView({
               >
                 {/* Live Mini Wallpaper Preview */}
                 <div className="relative h-20 w-full rounded-xl overflow-hidden border border-[#222222] mb-3 bg-[#050505]">
-                  <WallpaperMiniPreview id={wp.id} />
+                  <WallpaperMiniPreview wp={wp} />
                   {isSelected && (
                     <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#FF5500] text-black flex items-center justify-center">
                       <Check className="w-3 h-3" strokeWidth={2.8} />
@@ -141,7 +141,17 @@ export function ThemeView({
   );
 }
 
-function WallpaperMiniPreview({ id }) {
+function WallpaperMiniPreview({ wp }) {
+  if (wp.image) {
+    return (
+      <img
+        src={wp.image}
+        alt={wp.name}
+        className="w-full h-full object-cover object-center"
+      />
+    );
+  }
+  const { id } = wp;
   if (id === 'pure-oled') {
     return <div className="w-full h-full bg-[#000000]" />;
   }
