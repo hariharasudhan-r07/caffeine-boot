@@ -12,6 +12,7 @@ import {
   Power,
 } from 'lucide-react';
 import { StatusBar } from './StatusBar';
+import { portfolioData } from '../data/portfolioData';
 
 export const DESKTOP_APPS = [
   { id: 'bio', label: 'BIO', subtitle: 'About Me & Education', icon: User },
@@ -176,6 +177,20 @@ export function DesktopOS({
 }
 
 export function WallpaperBackground({ wallpaper }) {
+  const matched = portfolioData.wallpapers.find((w) => w.id === wallpaper);
+  if (matched?.image) {
+    return (
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#050505] overflow-hidden">
+        <img
+          src={matched.image}
+          alt=""
+          className="w-full h-full object-cover object-center scale-[1.02]"
+        />
+        <div className="absolute inset-0 bg-black/25" />
+      </div>
+    );
+  }
+
   if (wallpaper === 'pure-oled') {
     return <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#000000]" />;
   }
