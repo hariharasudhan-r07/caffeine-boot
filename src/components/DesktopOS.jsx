@@ -35,6 +35,9 @@ export function DesktopOS({
   isControlCenterOpen,
   coffeeLevel,
 }) {
+  const activeWp = portfolioData.wallpapers.find((w) => w.id === wallpaper);
+  const isLightWallpaper = Boolean(activeWp?.isLight);
+
   return (
     <motion.div
       key="desktop-os"
@@ -105,7 +108,13 @@ export function DesktopOS({
                 </div>
 
                 {/* Short Uppercase Monospace Label (no .app extension) */}
-                <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-white group-hover:text-[#FF5500] transition-colors">
+                <span
+                  className={`font-mono text-[11px] font-semibold tracking-[0.16em] text-white group-hover:text-[#FF5500] transition-colors ${
+                    isLightWallpaper
+                      ? 'px-2 py-0.5 rounded-md bg-[#0A0A0A]/85 border border-[#262626] backdrop-blur-sm'
+                      : ''
+                  }`}
+                >
                   {app.label}
                 </span>
               </motion.button>
@@ -186,7 +195,11 @@ export function WallpaperBackground({ wallpaper }) {
           alt=""
           className="w-full h-full object-cover object-center scale-[1.02]"
         />
-        <div className="absolute inset-0 bg-black/25" />
+        <div
+          className={`absolute inset-0 ${
+            matched.isLight ? 'bg-black/5' : 'bg-black/25'
+          }`}
+        />
       </div>
     );
   }
